@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    border-color: var(--border-color, #e5e7eb);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.3) transparent;
+  }
+}
+
+/* Dark mode utility variables */
+.dark {
+  --bg-app: #0f172a;
+  --bg-panel: #1e293b;
+  --border-color: #334155;
+  color-scheme: dark;
+}
+
+.light {
+  --bg-app: #f8fafc;
+  --bg-panel: #ffffff;
+  --border-color: #e2e8f0;
+  color-scheme: light;
+}
+
+/* CodeMirror custom theme refinements */
+.cm-editor {
+  height: 100% !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+  font-size: 13px !important;
+  min-width: 0 !important;
+}
+.cm-scroller {
+  overflow: auto !important;
+}
+
+/* Slide-in animations for mobile drawers */
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+.animate-slide-in-right {
+  animation: slide-in-right 0.2s ease-out;
+}
+.animate-slide-in-left {
+  animation: slide-in-left 0.2s ease-out;
+}
